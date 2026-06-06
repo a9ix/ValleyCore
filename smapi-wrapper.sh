@@ -38,4 +38,16 @@ patchifvalid() {
 # using "read" here as launching multiple shells isn't ideal for performance
 find ./Mods/ -type f -name "*.dll" | while read -r filepath; do patchifvalid "$filepath"; done
 
+# Workaround for a .NET 6 quirk on ARM64 Linux: Environment.GetFolderPath
+# (Environment.SpecialFolder.ApplicationData) returns "" when XDG_CONFIG_HOME
+# is unset, instead of falling back to $HOME/.config like the XDG spec asks.
+# That makes Stardew's Program.GetSavesFolder() return a relative path, and
+# LoadGameMenu.FindSaveGames then constructs malformed paths via Path.Combine
+# and silently returns an empty list — so the LoadGame menu is empty and
+# any SMAPI dedicated-server mod can't find imported saves. Setting the env
+# var to the XDG default here makes the resolved save path absolute and the
+# loader work normally. Doesn't override the user's existing value.
+: "${XDG_CONFIG_HOME:=${HOME}/.config}"
+export XDG_CONFIG_HOME
+
 ./unix-launcher.sh
