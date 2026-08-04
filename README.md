@@ -12,17 +12,17 @@ Play Stardew Valley natively on 64-bit ARM systems running Linux, with support f
 3. Run the patch.sh script (e.g. `~/Stardew\ Valley/game/patch.sh`)
 
 ## Performance
-*Tested on a Raspberry Pi 4 (running at 1.5GHz, box64-rpi4 0.3.4 from Debian repos)*
+*Tested on a Raspberry Pi 4 (running at 1.5GHz, box64 0.4.4)*
 
 * Startup
   * Native: ~40 s
-  * Box64: ~2 min 30 s
+  * Box64: ~1 min 45 s
 * Time to load a save
   * Native: ~30 s
-  * Box64: ~1 min 30 s
+  * Box64: ~1 min 15 s
 * Performance in game
   * Native: ~60 fps, infrequent stutters
-  * Box64: ~40 fps, frequent stutters
+  * Box64: ~45 fps, frequent stutters
 
 ## FAQ
 
