@@ -2,4 +2,4 @@
 c833a4487106b861babbeac1e6ef880b7adcdad430bdb8ddaa6807725ec6927e  microsoft.netcore.app.host.linux-arm64.6.0.32.nupkg
 91d8fc89aff676eda828683830974ed97cada53de043d50e887542c9f897d95f  microsoft.netcore.app.runtime.linux-arm64.6.0.32.nupkg
 f624299a480d91d2be728971c4486dec0df43118c6d2c9032643d5c826a4ac5e  skiasharp.nativeassets.linux.2.80.3.nupkg
-ee3dc8f771858da8610c9e6b1322d934b0e981804a2d656fcb237989dbe8f7b7  SMAPI-4.5.1-installer.zip
+dd01ddca7b566bfe0d3b3d2d03833496abc56c53da976241f2ab443f5484acc4  SMAPI-4.5.2-installer.zip
