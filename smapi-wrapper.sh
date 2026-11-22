@@ -6,17 +6,17 @@ cd "${CURRENT_DIR}"
 # the architecture of PE executables and libraries is stored at 0x84
 # we need to change it from 8664 to AA64
 # it's little endian, so the byte to change is at 0x85
-# arch_pos=$((16#85))
-arch_pos=133
+# ARCH_POS=$((16#85))
+ARCH_POS=133
 
 arch_as_hex() {
     # returns the upper arch byte as hex from file $1
-    od -A n -j $arch_pos -N 1 -t x1 "$1" | grep -Eo "[0-9a-f]+" | tr -d "\n"
+    od -A n -j $ARCH_POS -N 1 -t x1 "$1" | tr -d ' '
 }
 
 patch_dll() {
     # 252 is 0xAA in octal
-    printf "\252" | dd of="$1" bs=1 seek=$arch_pos conv=notrunc
+    printf "\252" | dd of="$1" bs=1 seek=$ARCH_POS conv=notrunc status=none
 }
 
 patchifvalid() {

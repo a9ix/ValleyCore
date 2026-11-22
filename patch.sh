@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-CURRENT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+CURRENT_DIR="$( cd "$( dirname "$(realpath "$0")" )" && pwd )"
 cd "${CURRENT_DIR}"
 
 # the architecture of PE executables and libraries is stored at 0x84
